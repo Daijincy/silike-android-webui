@@ -1,0 +1,34 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.silike.android'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.silike.android"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "0.1-webui"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.webkit:webkit:1.11.0'
+    // NanoHTTPD：内嵌本地 HTTP 服务器，提供跨源隔离（COOP/COEP）环境
+    implementation 'org.nanohttpd:nanohttpd:2.3.1'
+}
