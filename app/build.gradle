@@ -31,4 +31,11 @@ dependencies {
     implementation 'androidx.webkit:webkit:1.11.0'
     // NanoHTTPD：内嵌本地 HTTP 服务器，提供跨源隔离（COOP/COEP）环境
     implementation 'org.nanohttpd:nanohttpd:2.3.1'
+
+    // 统一 Kotlin stdlib，避免 webkit 传递的 1.6.21 与 appcompat 的 1.8.22 冲突
+    constraints {
+        implementation('org.jetbrains.kotlin:kotlin-stdlib') { version { strictly '1.8.22' } }
+        implementation('org.jetbrains.kotlin:kotlin-stdlib-jdk8') { version { strictly '1.8.22' } }
+        implementation('org.jetbrains.kotlin:kotlin-stdlib-jdk7') { version { strictly '1.8.22' } }
+    }
 }
