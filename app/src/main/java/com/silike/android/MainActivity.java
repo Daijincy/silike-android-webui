@@ -89,15 +89,17 @@ public class MainActivity extends Activity implements DesktopBridge.ActivityBrid
 
             // input[type=file] 的回调：silike 用 <input id="ipa" type="file"> 选 IPA
             @Override
-            public void onShowFileChooser(WebView v, final android.webkit.ValueCallback<Uri[]> cb,
-                                          FileChooserParams params) {
+            public boolean onShowFileChooser(WebView v, final android.webkit.ValueCallback<Uri[]> cb,
+                                             WebChromeClient.FileChooserParams params) {
                 Intent intent = params.createIntent();
                 intent.setType("*/*");
                 try {
                     startActivityForResult(intent, REQ_WALLPAPER);
                     pickerCallback = cb;
+                    return true;
                 } catch (Exception e) {
                     if (cb != null) cb.onReceiveValue(null);
+                    return false;
                 }
             }
         });

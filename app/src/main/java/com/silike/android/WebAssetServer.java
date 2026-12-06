@@ -42,7 +42,7 @@ public class WebAssetServer extends NanoHTTPD {
     }
 
     public WebAssetServer(Context context, int port) throws IOException {
-        super(InetAddress.getByName("127.0.0.1"), port);
+        super("127.0.0.1", port);
         this.assets = context.getAssets();
         this.filesDir = context.getFilesDir();
         // crossOriginIsolated 的三个关键头
